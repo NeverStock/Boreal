@@ -1,6 +1,6 @@
 # Boreal release notes
 
-[Overview](README.md) / [Build and run](README.md#try-boreal) / [Русский](Source/README.md)
+[Overview](README.md) / [Build and run](README.md#try-boreal)
 
 ## 2.28 (build 36) — experimental pre-release
 

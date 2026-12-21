@@ -7,8 +7,7 @@
   <a href="#build-from-source">Build from source</a> &nbsp; / &nbsp;
   <a href="#m5-pro-benchmark">M5 Pro benchmark</a> &nbsp; / &nbsp;
   <a href="COMPATIBILITY.md">Mac compatibility</a> &nbsp; / &nbsp;
-  <a href="CHANGELOG.md">Release notes</a> &nbsp; / &nbsp;
-  <a href="Source/README.md">Русский</a>
+  <a href="CHANGELOG.md">Release notes</a>
 </p>
 
 **Boreal** is a free, open-source macOS menu bar app for tracking CPU and GPU temperatures, fan speeds, chip power and signs of throttling. Its native AppKit window shows the last minute of readings. Close it to release the window process and keep monitoring in the background.
