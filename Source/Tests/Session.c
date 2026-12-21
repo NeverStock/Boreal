@@ -39,7 +39,12 @@ int main(int argc,char **argv) {
     if(!strcmp(name,"busy")) {assert(ask(&link,'A')=='B');}
     else {
         assert(ask(&link,'A')=='A');
-        if(!strcmp(name,"partial")) {assert(ask(&link,'M')=='E');}
+        if(!strcmp(name,"closed")) {
+            assert(ask(&link,'M')=='A');
+            assert(ask(&link,128+65)=='A');
+            assert(ask(&link,'Q')=='Q');
+        }
+        else if(!strcmp(name,"partial")) {assert(ask(&link,'M')=='E');}
         else if(!strcmp(name,"crash")||!strcmp(name,"hang")) { assert(ask(&link,'M')==-1); }
         else if(!strcmp(name,"bad")) {assert(ask(&link,'X')=='E');}
         else if(!strcmp(name,"low")) {assert(ask(&link,128+29)=='E');}

@@ -11,6 +11,8 @@ bool compatible(void) {return true;} // Simulated profile on every test host.
 static int manual[2];
 static float speed[2];
 static int scenario(const char *name) { return getenv("SIM") && !strcmp(getenv("SIM"),name); }
+// A desktop or VM has no laptop lid. Model it explicitly in the test device.
+bool clamshellClosed(void) { return scenario("closed"); }
 bool smc_open(Device *d) { d->port=1; return true; }
 void smc_close(Device *d) { d->port=0; }
 bool describe(Device d,uint32_t k,KeyInfo *v) {

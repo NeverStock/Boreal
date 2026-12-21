@@ -15,10 +15,11 @@ swiftc Policy.swift Tests/Stability.swift -o "$tmp/stability"
 "$tmp/stability"
 swiftc Policy.swift Tests/Handoff.swift -o "$tmp/handoff"
 "$tmp/handoff"
-clang -Wall -Wextra -Werror -I. -DCONTROLLER -Dcompatible=physicalProfile -c Board.c -o "$tmp/mockBoard.o"
+clang -Wall -Wextra -Werror -I. -DCONTROLLER -Dcompatible=physicalProfile \
+    -DclamshellClosed=physicalClamshellClosed -c Board.c -o "$tmp/mockBoard.o"
 clang -Wall -Wextra -Werror -I. -DMOCK -DCONTROLLER Tests/FakeDevice.c "$tmp/mockBoard.o" Control.c -framework IOKit -framework CoreFoundation -o "$tmp/mock"
 clang -Wall -Wextra -Werror -I. -DMOCK Tests/MockLink.c Tests/Session.c -o "$tmp/session"
-for caseName in regular quit partial busy bad crash disconnect curve floor updatefail low high timeout hang stall; do
+for caseName in regular closed quit partial busy bad crash disconnect curve floor updatefail low high timeout hang stall; do
     "$tmp/session" "$tmp/mock" "$caseName" 2>"$tmp/log" || { cat "$tmp/log"; exit 1; }
     if [[ "$caseName" == curve ]]; then
         test "$(grep -c '^manual' "$tmp/log")" = 2
@@ -28,7 +29,7 @@ for caseName in regular quit partial busy bad crash disconnect curve floor updat
             grep -q "^target1=$target$" "$tmp/log"
         done
     fi
-    if [[ "$caseName" == busy || "$caseName" == bad || "$caseName" == low || "$caseName" == high ]]; then
+    if [[ "$caseName" == closed || "$caseName" == busy || "$caseName" == bad || "$caseName" == low || "$caseName" == high ]]; then
         test ! -s "$tmp/log"
     else
         grep -q '^auto0$' "$tmp/log"
