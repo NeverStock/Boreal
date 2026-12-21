@@ -67,19 +67,6 @@ The build uses local ad hoc signatures. It has no Developer ID signature or Appl
 
 </details>
 
-## What works on my Mac?
-
-| Feature | Availability |
-| --- | --- |
-| Monitoring | Runs as a regular user. The window adapts to available sensors and hides the fan section on fanless Macs. The menu bar can show numbers, just the icon or nothing. |
-| Temperature history | Missing samples leave gaps. If both temperatures are unavailable, the menu bar can show CPU usage. |
-| SoC power | Estimated chip power in watts on supported Apple silicon Macs. Intel Macs omit this value. |
-| Fan control | Experimental on a MacBook Pro M5 Pro identified as `Mac17,9`, running natively on arm64. Requires separate system setup and live checks. |
-
-The app and installer each support **16 languages**. Both follow the macOS language order by default. You can override each choice independently.
-
-To find your model identifier, open **System Information → Hardware**. See the [compatibility matrix](COMPATIBILITY.md) for hardware tests, simulations and known gaps.
-
 ## Is my Mac throttling?
 
 Click **Throttling** below the chart in either mode. The details show the macOS thermal state, CPU speed and scheduling limits, and the GPU thermal limit when available.
