@@ -2,7 +2,23 @@
 import AppKit
 import QuartzCore
 
-/// Mock only the state of a borderless, never ordered-on-screen test window.
+/// This standalone test target supplies both Reduce Motion settings without
+/// changing the user's accessibility preferences or relying on the CI image.
+/// Keep the real notification names but post only to a local test center.
+final class NSWorkspace {
+    static let shared = NSWorkspace()
+    let notificationCenter = NotificationCenter()
+    var accessibilityDisplayShouldReduceMotion = false
+    static let accessibilityDisplayOptionsDidChangeNotification = AppKit.NSWorkspace.accessibilityDisplayOptionsDidChangeNotification
+    static let screensDidSleepNotification = AppKit.NSWorkspace.screensDidSleepNotification
+    static let screensDidWakeNotification = AppKit.NSWorkspace.screensDidWakeNotification
+    static let willSleepNotification = AppKit.NSWorkspace.willSleepNotification
+    static let didWakeNotification = AppKit.NSWorkspace.didWakeNotification
+    static let sessionDidResignActiveNotification = AppKit.NSWorkspace.sessionDidResignActiveNotification
+    static let sessionDidBecomeActiveNotification = AppKit.NSWorkspace.sessionDidBecomeActiveNotification
+}
+
+/// Mock the state of a borderless, never ordered-on-screen test window.
 /// The production NSView, notification subscriptions and animation layers
 /// are used unmodified. No sensors, controller or real power changes.
 @MainActor final class TestWindow:NSWindow {
@@ -71,7 +87,16 @@ import QuartzCore
         require(stopped(),"no animation before window opens")
         w.shown=true
         event(NSWindow.didChangeOcclusionStateNotification)
+        print("Host Reduce Motion:", AppKit.NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
+              "hidden:", NSApp.isHidden, l.isHiddenOrHasHiddenAncestor, r.isHiddenOrHasHiddenAncestor)
         require(running(),"independent speeds")
+        let ws=NSWorkspace.shared.notificationCenter
+        for reduced in [true,false] {
+            NSWorkspace.shared.accessibilityDisplayShouldReduceMotion=reduced
+            ws.post(name:NSWorkspace.accessibilityDisplayOptionsDidChangeNotification,object:nil)
+            require(reduced ? stopped() : running(),"live Reduce Motion change")
+        }
+        print("PASS: Reduce Motion stops both layers and restores independent speeds")
         event(NSWindow.willBeginSheetNotification)
         require(stopped(),"curve sheet")
         event(NSWindow.didEndSheetNotification)
@@ -94,7 +119,6 @@ import QuartzCore
         event(NSWindow.didDeminiaturizeNotification)
         require(running(),"restore")
         print("PASS: two native layers, one idle fan, occlusion, minimize and restore")
-        let ws=NSWorkspace.shared.notificationCenter
         ws.post(name:NSWorkspace.screensDidSleepNotification,object:nil)
         require(stopped(),"display sleep")
         ws.post(name:NSWorkspace.willSleepNotification,object:nil)
