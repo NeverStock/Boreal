@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="#try-boreal">Build from source</a> &nbsp; / &nbsp;
+  <a href="#try-boreal">Download DMG</a> &nbsp; / &nbsp;
+  <a href="#build-from-source">Build from source</a> &nbsp; / &nbsp;
   <a href="#m5-pro-benchmark">M5 Pro benchmark</a> &nbsp; / &nbsp;
   <a href="COMPATIBILITY.md">Mac compatibility</a> &nbsp; / &nbsp;
   <a href="CHANGELOG.md">Release notes</a> &nbsp; / &nbsp;
@@ -16,7 +17,7 @@
 
 **Experimental fan control** is limited to the MacBook Pro M5 Pro with model identifier `Mac17,9`. An adjustable fan curve lets you start cooling earlier to help lower peak SoC temperatures during long builds, renders and games. Expect more fan noise under sustained load. The temperature setting cannot guarantee a ceiling.
 
-**2.28 source preview** &nbsp; / &nbsp; macOS 13+ &nbsp; / &nbsp; Apple silicon and Intel &nbsp; / &nbsp; [GPL-3.0-only](LICENSE)
+**2.28 pre-release** &nbsp; / &nbsp; macOS 13+ &nbsp; / &nbsp; Apple silicon and Intel &nbsp; / &nbsp; [GPL-3.0-only](LICENSE)
 
 <p align="center">
   <img src="images/monitoring.png" width="54%" alt="Monitoring on a simulated Mac mini with one fan, two temperature traces and an SoC power reading">
@@ -28,7 +29,22 @@
 
 ## Try Boreal
 
-Boreal 2.28 is available as **source code**. Building requires macOS 13 or later and recent Apple Command Line Tools. The repository includes the installer source. There is no public signed or notarized disk image.
+**[Download Boreal 2.28 for Mac (experimental DMG)](https://github.com/NeverStock/Boreal/releases/download/v2.28/Boreal-2.28.dmg)** &nbsp; / &nbsp; [SHA-256](https://github.com/NeverStock/Boreal/releases/download/v2.28/Boreal-2.28.dmg.sha256) &nbsp; / &nbsp; [Release notes](https://github.com/NeverStock/Boreal/releases/tag/v2.28)
+
+The installer includes the app for Apple silicon and Intel. No Xcode, developer tools or compilation are required.
+
+> **Before opening the DMG**<br>
+> This experimental build has no Developer ID signature or Apple notarization. macOS may block the installer or Boreal. Only proceed if you trust the source and can verify the download. See [Apple’s guidance](https://support.apple.com/en-us/102445) for app-specific approval. Keep Gatekeeper enabled. Stop if the checksum differs or macOS reports damage or malware.
+
+1. Quit any running copy of Boreal with **⌘Q**. Open the DMG and double-click **Boreal Installer**.
+2. For a first installation, select **Monitoring** and click **Install Boreal**. This installs the app in `~/Applications` without a privileged service. macOS manages cooling.
+3. Click **Open Boreal**, quit the installer and eject the disk. Keep the DMG for updates, rollback and removal.
+
+The optional [fan control installation](CONTROL.md) is for testing on the verified model only. It uses unsigned system packages and requires administrator approval. Read the [security and testing limits](SECURITY.md) before considering it.
+
+## Build from source
+
+For a local build, use macOS 13 or later with recent Apple Command Line Tools. The [v2.28 source archive](https://github.com/NeverStock/Boreal/releases/download/v2.28/Boreal-2.28-GitHub.zip) corresponds to the experimental DMG.
 
 Download the source from **Code → Download ZIP** or clone the repository. Extract the archive, review the code and quit any running copy of Boreal. In Terminal, go to the project folder containing this README and run these commands as your regular user.
 

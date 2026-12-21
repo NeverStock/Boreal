@@ -1,6 +1,14 @@
 # Security and release status
 
-Boreal 2.28 is a source preview. There is no official binary release, automatic updater or cloud service. Local builds use ad hoc signing. It checks the consistency of a build you already trust and cannot establish the publisher's identity. The installer has no Developer ID signature or Apple notarization. Review source before building. Leave macOS security protections enabled.
+The [Boreal 2.28 pre-release](https://github.com/NeverStock/Boreal/releases/tag/v2.28) includes an experimental DMG and matching source code. There is no automatic updater or cloud service. The installer and app use ad hoc signatures, which cannot establish the publisher's identity. There is no Developer ID signature or Apple notarization. The optional control and removal packages are unsigned and require administrator approval. Choose **Monitoring** for a user-only installation without a privileged service.
+
+The SHA-256 file helps detect download errors. A checksum hosted alongside the DMG cannot authenticate the publisher. If you downloaded both files into Downloads, you can check your copy in Terminal.
+
+```sh
+cd ~/Downloads && shasum -a 256 -c Boreal-2.28.dmg.sha256
+```
+
+Expect `Boreal-2.28.dmg: OK`. Stop if the check fails, the origin is unclear or macOS reports malware or damage. A local Gatekeeper assessment rejected both the installer and the app. Keep system protections enabled. Read [Apple’s guidance on opening apps](https://support.apple.com/en-us/102445) before deciding whether to trust this build.
 
 ## Reporting
 
@@ -40,4 +48,4 @@ The [checks workflow](.github/workflows/checks.yml) uses GitHub-hosted macOS run
 
 ## Remaining validation
 
-Before distributing binaries, test fresh install, upgrade, interruption, consent refusal, reboot, wake, switching accounts, migration, removal and recovery on a dedicated machine. Test real Intel and more Apple silicon models. Have the privileged code reviewed independently and sign and notarize packages intended for distribution. See [Apple’s distribution guide](https://developer.apple.com/macos/distribution/) and [service registration rules](https://developer.apple.com/documentation/servicemanagement/smappservice/register%28%29). The hardware interface is undocumented.
+The experimental DMG has not completed the full release checklist. Before a stable release, test fresh install, upgrade, interruption, consent refusal, reboot, wake, switching accounts, migration, removal and recovery on a dedicated machine. Test real Intel and more Apple silicon models. Have the privileged code reviewed independently and sign and notarize packages intended for distribution. See [Apple’s distribution guide](https://developer.apple.com/macos/distribution/) and [service registration rules](https://developer.apple.com/documentation/servicemanagement/smappservice/register%28%29). The hardware interface is undocumented.

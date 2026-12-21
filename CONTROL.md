@@ -4,7 +4,7 @@ Boreal can start cooling earlier to help reduce peak SoC temperatures during sus
 
 Fan control targets one verified hardware profile, the MacBook Pro M5 Pro identified as `Mac17,9` in native arm64 mode. The controller uses undocumented SMC behavior. The selected threshold controls the fan response and cannot guarantee a temperature ceiling. Compatibility with future firmware is uncertain.
 
-**Developer preview.** This guide applies to a trusted disk image [built from source](README.md#try-boreal) for testing on a dedicated Mac. For [compatibility reports](COMPATIBILITY.md), use ordinary monitoring and skip this procedure. The system installation path has been exercised using package inspection, temporary files and simulated service registration. A full privileged installation, update and recovery on a dedicated Mac remain to be tested.
+**Developer preview.** The experimental DMG includes unsigned packages that request administrator privileges. For control testing on a dedicated Mac, review the code and [build your own disk image](README.md#build-from-source). For [compatibility reports](COMPATIBILITY.md), use ordinary monitoring and skip this procedure. The system installation path has been exercised using package inspection, temporary files and simulated service registration. A full privileged installation, update and recovery on a dedicated Mac remain to be tested.
 
 ## Set up from the disk image
 

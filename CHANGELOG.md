@@ -2,9 +2,9 @@
 
 [Overview](README.md) / [Build and run](README.md#try-boreal) / [Русский](Source/README.md)
 
-## 2.28 (build 36) — source preview
+## 2.28 (build 36) — experimental pre-release
 
-This first source preview includes the universal macOS app, the installer sources, translations and tests under [GPL-3.0-only](LICENSE).
+The [v2.28 release](https://github.com/NeverStock/Boreal/releases/tag/v2.28) includes a prebuilt universal DMG, the corresponding source code and SHA-256 files. The installer supports 16 languages and requires no developer tools. Boreal is licensed under [GPL-3.0-only](LICENSE).
 
 ### What you can try
 
@@ -30,4 +30,4 @@ This first source preview includes the universal macOS app, the installer source
 
 The [compatibility matrix](COMPATIBILITY.md) describes the physical Mac, simulated layouts and Intel checks. A standard local build monitors without administrator access. Experimental control requires native arm64 on Mac17,9, a protected installation, approval and live hardware checks.
 
-There is no signed public installer. See [security and recovery](SECURITY.md) before building a local test image. Performance numbers in the [M5 Pro benchmark](README.md#m5-pro-benchmark) come from Boreal 2.20.
+The experimental installer has no Developer ID signature or Apple notarization. See [security and recovery](SECURITY.md) before installing. Performance numbers in the [M5 Pro benchmark](README.md#m5-pro-benchmark) come from Boreal 2.20.
