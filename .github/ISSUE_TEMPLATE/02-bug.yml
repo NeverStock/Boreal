@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a reproducible problem in the app or installer.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report.** For a suspected vulnerability, use Security → Report a vulnerability.
+        Remove names, serial numbers, paths and personal data. Do not attach full logs or system reports.
+        If cooling looks unsafe, stop the workload. Do not repeat a risky test to fill out this form.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Monitoring
+        - Throttling indicator
+        - Window or chart
+        - Menu bar or settings
+        - Installer or update
+        - Language or translation
+        - Experimental fan control
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Provide the Mac model identifier, chip, macOS version and Boreal version or commit.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What were you doing?
+      description: Include safe steps or describe the last action before the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include a short redacted error message if available.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

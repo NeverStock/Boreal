@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement to Boreal.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Omit personal information. Use the Mac compatibility report to share readings for a new model.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Describe a specific situation and what makes it difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How should Boreal help?
+      description: Mention any effects you would expect on usability, power consumption or permissions.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried

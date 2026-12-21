@@ -1,0 +1,65 @@
+name: Mac compatibility report
+description: Share which readings appear on your Mac, including successful results.
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use **Monitoring** during normal use. No fan test, benchmark, administrator access or system report is needed.
+        This issue is public. Omit serial numbers, hardware UUIDs, account names and identifying screenshots.
+        For security concerns, use the repository's Security tab instead.
+  - type: input
+    id: model
+    attributes:
+      label: Mac model identifier
+      description: In System Information → Hardware, copy only the Model Identifier.
+      placeholder: "Mac17,9"
+    validations:
+      required: true
+  - type: input
+    id: processor
+    attributes:
+      label: Chip or processor and graphics
+      placeholder: "Apple M5 Pro or Intel Core i7 with Radeon Pro"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: macOS and Boreal versions
+      placeholder: "macOS version, Boreal version or commit"
+    validations:
+      required: true
+  - type: dropdown
+    id: fans
+    attributes:
+      label: How many fan indicators appear?
+      options:
+        - "None on a fanless Mac"
+        - "None on a Mac with fans"
+        - "One"
+        - "Two"
+        - "Three or more"
+        - "Unknown"
+    validations:
+      required: true
+  - type: textarea
+    id: readings
+    attributes:
+      label: Readings during normal use
+      description: Which readings look correct, missing or unexpected? Distinguish zero from an unavailable reading. SoC power is not expected on Intel.
+      placeholder: |
+        CPU and GPU temperatures
+        Fan speeds, if present
+        SoC power, if present
+        Other observations
+    validations:
+      required: true
+  - type: dropdown
+    id: wake
+    attributes:
+      label: Did readings resume after sleep?
+      options:
+        - "Not checked"
+        - "All resumed"
+        - "Some or none resumed"

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleIdentifier</key><string>local.boreal.cooling</string>
+<key>CFBundleName</key><string>Boreal</string>
+<key>CFBundleDisplayName</key><string>Boreal</string>
+<key>CFBundleExecutable</key><string>Boreal</string>
+<key>CFBundleIconFile</key><string>Boreal</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>2.28</string>
+<key>CFBundleVersion</key><string>36</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>LSUIElement</key><true/>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>de</string><string>en</string><string>es</string><string>fr</string><string>it</string><string>pl</string><string>pt</string><string>tr</string><string>ru</string><string>uk</string><string>hy</string><string>hi</string><string>zh-Hans</string><string>zh-Hant</string><string>ja</string><string>ko</string></array>
+<key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>

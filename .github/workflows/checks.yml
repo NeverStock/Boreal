@@ -1,0 +1,64 @@
+name: Boreal checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    name: macOS 26 / ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            arch: arm64
+          - runner: macos-26-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify native toolchain
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          test "$(uname -m)" = "$EXPECTED_ARCH"
+          sw_vers
+          swiftc --version
+          clang --version
+
+      - name: Test sensors, cooling policy and UI with simulated inputs
+        run: ./Source/test.sh
+
+      - name: Exercise service approval with a fake app
+        run: ./Source/Tests/Activation.sh
+
+      - name: Analyze C and Swift and run sanitizer tests
+        if: matrix.arch == 'arm64'
+        run: ./Source/Tests/Audit.sh
+
+      - name: Build and check the universal app, packages, 16 languages and disk image
+        if: matrix.arch == 'arm64'
+        run: ./make-installer.sh "$RUNNER_TEMP/distribution"
+
+      - name: Check the universal client and rollback on Intel
+        if: matrix.arch == 'x86_64'
+        run: |
+          ./Source/build.sh "$RUNNER_TEMP/client"
+          ./Source/Tests/Universal.sh "$RUNNER_TEMP/client/Boreal.app"
+          ./Source/Tests/Installer.sh "$RUNNER_TEMP/client/Boreal.app"
