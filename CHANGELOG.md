@@ -2,7 +2,7 @@
 
 [Overview](README.md) / [Build and run](README.md#try-boreal)
 
-## 2.28 (build 36) — experimental pre-release
+## 2.28 (build 36) — experimental DMG
 
 The [v2.28 release](https://github.com/NeverStock/Boreal/releases/tag/v2.28) includes a prebuilt universal DMG, the corresponding source code and SHA-256 files. The installer supports 16 languages and requires no developer tools. Boreal is licensed under [GPL-3.0-only](LICENSE).
 

@@ -16,7 +16,7 @@
 
 **Experimental fan control** is limited to the MacBook Pro M5 Pro with model identifier `Mac17,9`. An adjustable fan curve lets you start cooling earlier to help lower peak SoC temperatures during long builds, renders and games. Expect more fan noise under sustained load. The temperature setting cannot guarantee a ceiling.
 
-**2.28 pre-release** &nbsp; / &nbsp; macOS 13+ &nbsp; / &nbsp; Apple silicon and Intel &nbsp; / &nbsp; [GPL-3.0-only](LICENSE)
+**[2.28 (build 36)](https://github.com/NeverStock/Boreal/releases/tag/v2.28)** &nbsp; / &nbsp; macOS 13+ &nbsp; / &nbsp; Apple silicon and Intel &nbsp; / &nbsp; [GPL-3.0-only](LICENSE)
 
 <p align="center">
   <img src="images/monitoring.png" width="54%" alt="Monitoring on a simulated Mac mini with one fan, two temperature traces and an SoC power reading">
