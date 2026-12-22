@@ -16,7 +16,8 @@ struct RotorMotion {
     }
 
     // Do not re-submit an animation for small tachometer fluctuations.
-    mutating func update(_ layer:CALayer, rpm measured:Double, visible:Bool, now:Double) {
+    mutating func update(_ layer:CALayer, rpm measured:Double, visible:Bool, now:Double,
+                         frameRate:CAFrameRateRange = .init(minimum:24,maximum:30,preferred:30)) {
         let next=visible && measured.isFinite && measured>0 ? measured : 0
         if next==0 && rpm==0 {return}
         if next>0 && rpm>0 && abs(next-rpm)<20 && layer.animation(forKey:Self.key) != nil {return}
@@ -38,7 +39,7 @@ struct RotorMotion {
         turn.duration=Self.scale/next
         turn.repeatCount = .infinity
         turn.timingFunction=CAMediaTimingFunction(name:.linear)
-        turn.preferredFrameRateRange=CAFrameRateRange(minimum:24,maximum:30,preferred:30)
+        turn.preferredFrameRateRange=frameRate
         layer.add(turn,forKey:Self.key)
     }
 }
@@ -51,6 +52,9 @@ final class RotorView:NSView {
     private var rpm=0.0
     private var reduced=false
     private var tint:NSColor?
+    var menuSymbol:NSImage? {
+        didSet {redrawSymbol();needsLayout=true}
+    }
     private var blocked=Set<Notification.Name>()
     private var tokens=[(NotificationCenter,NSObjectProtocol)]()
     override var isOpaque:Bool {false}
@@ -69,7 +73,11 @@ final class RotorView:NSView {
         super.layout()
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        blades.position=CGPoint(x:bounds.midX,y:bounds.midY)
+        var center=CGPoint(x:bounds.midX,y:bounds.midY)
+        if menuSymbol != nil,let button=superview as? NSStatusBarButton,let cell=button.cell {
+            center.x=cell.imageRect(forBounds:button.bounds).midX
+        }
+        blades.position=center
         CATransaction.commit()
     }
     func configure(rpm:Double,color:NSColor) {
@@ -89,7 +97,7 @@ final class RotorView:NSView {
         redrawSymbol()
     }
     private func redrawSymbol() {
-        guard let tint, let symbol=NSImage(systemSymbolName:"fanblades.fill",accessibilityDescription:nil)?
+        guard let tint, let symbol=menuSymbol ?? NSImage(systemSymbolName:"fanblades.fill",accessibilityDescription:nil)?
             .withSymbolConfiguration(.init(pointSize:23,weight:.regular)) else {return}
         let scale=window?.backingScaleFactor ?? 2
         let side=28
@@ -116,8 +124,16 @@ final class RotorView:NSView {
 
     private func synchronize() {
         let visible=window.map { $0.isVisible && !$0.isMiniaturized && $0.occlusionState.contains(.visible) } ?? false
-        motion.update(blades,rpm:rpm,visible:visible && !reduced && !NSApp.isHidden && !isHiddenOrHasHiddenAncestor && blocked.isEmpty,
-                      now:blades.convertTime(CACurrentMediaTime(),from:nil))
+        let inMenu=menuSymbol != nil
+        let active=visible && !reduced && (inMenu || !NSApp.isHidden) && !isHiddenOrHasHiddenAncestor && blocked.isEmpty
+        let now=blades.convertTime(CACurrentMediaTime(),from:nil)
+        if inMenu {
+            // Reduce visual speed and frame rate for the small, persistent icon.
+            motion.update(blades,rpm:min(rpm,9600)/2,visible:active,now:now,
+                          frameRate:.init(minimum:12,maximum:15,preferred:15))
+        } else {
+            motion.update(blades,rpm:rpm,visible:active,now:now)
+        }
     }
     private func observe(_ center:NotificationCenter,_ target:AnyObject?,_ name:Notification.Name,
                          resume:Notification.Name?=nil) {
@@ -142,9 +158,11 @@ final class RotorView:NSView {
         let nc=NotificationCenter.default
         observe(nc,window,NSWindow.didChangeOcclusionStateNotification)
         observe(nc,window,NSWindow.willCloseNotification)
-        observe(nc,window,NSWindow.willBeginSheetNotification,resume:NSWindow.didEndSheetNotification)
-        observe(nc,window,NSWindow.willMiniaturizeNotification,resume:NSWindow.didDeminiaturizeNotification)
-        observe(nc,NSApp,NSApplication.didHideNotification,resume:NSApplication.didUnhideNotification)
+        if menuSymbol == nil {
+            observe(nc,window,NSWindow.willBeginSheetNotification,resume:NSWindow.didEndSheetNotification)
+            observe(nc,window,NSWindow.willMiniaturizeNotification,resume:NSWindow.didDeminiaturizeNotification)
+            observe(nc,NSApp,NSApplication.didHideNotification,resume:NSApplication.didUnhideNotification)
+        }
         let ws=NSWorkspace.shared.notificationCenter
         reduced=NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let changed=ws.addObserver(forName:NSWorkspace.accessibilityDisplayOptionsDidChangeNotification,

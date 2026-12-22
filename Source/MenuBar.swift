@@ -9,18 +9,30 @@ import AppKit
     private var lastSymbol=""
     private var lastTitle=""
     private var lastTip=""
+    private var rotor:RotorView?
+
+    // Use a tachometer reading, never the requested speed or controller mode.
+    static func fastestRPM(_ sample:Snapshot?,_ telemetry:Telemetry?)->Double {
+        func valid(_ v:Float)->Float {v.isFinite && v>0 && v<=30000 ? v:0}
+        if let sample {return Double(max(valid(sample.left.rpm),valid(sample.right.rpm)))}
+        return Double(telemetry?.fans?.reduce(Float(0)) {max($0,$1.rpm ?? 0)} ?? 0)
+    }
+
+    func remove() {
+        rotor?.removeFromSuperview()
+        rotor=nil
+        if let item {NSStatusBar.system.removeStatusItem(item)}
+        item=nil
+        mode = .hidden
+        lastSymbol=""
+        lastTitle=""
+        lastTip=""
+    }
 
     func render(_ monitor:Monitor, target:AnyObject, action:Selector) {
         let next=monitor.menuBarMode
         guard next != .hidden else {
-            if let item {
-                NSStatusBar.system.removeStatusItem(item)
-                self.item=nil
-                mode = .hidden
-                lastSymbol=""
-                lastTitle=""
-                lastTip=""
-            }
+            if item != nil {remove()}
             return
         }
 
@@ -39,11 +51,36 @@ import AppKit
             mode=next
         }
 
-        let symbol = monitor.unconfirmedRelease ? "exclamationmark.triangle.fill" : monitor.phase.manual ? "fanblades.fill" : (monitor.phase.armed ? "fanblades" : "thermometer.medium")
-        let imageChanged=lastSymbol != symbol
-        if imageChanged {
+        let rpm = monitor.unconfirmedRelease || monitor.covered ? 0 : Self.fastestRPM(monitor.current,monitor.telemetry)
+        let symbol:String
+        if monitor.unconfirmedRelease {symbol="exclamationmark.triangle.fill"}
+        else if monitor.phase.manual {symbol="fanblades.fill"}
+        else if monitor.phase.armed || rpm>0 {symbol="fanblades"}
+        else {symbol="thermometer.medium"}
+        let imageChanged=lastSymbol != symbol || (rpm>0) != (rotor != nil)
+        if imageChanged,let button=item?.button {
             lastSymbol=symbol
-            item?.button?.image=NSImage(systemSymbolName:symbol,accessibilityDescription:"Boreal")
+            let image=NSImage(systemSymbolName:symbol,accessibilityDescription:"Boreal")
+            if rpm>0,let image {
+                // Reserve the native symbol's space. The button still draws the
+                // readings and handles clicks. Only the fan layer rotates.
+                let slot=NSImage(size:image.size,flipped:false) {_ in true}
+                slot.isTemplate=true
+                slot.accessibilityDescription="Boreal"
+                button.image=slot
+                if let rotor {rotor.menuSymbol=image}
+                else {
+                    let view=RotorView(frame:button.bounds)
+                    view.autoresizingMask=[.width,.height]
+                    view.menuSymbol=image
+                    button.addSubview(view)
+                    rotor=view
+                }
+            } else {
+                rotor?.removeFromSuperview()
+                rotor=nil
+                button.image=image
+            }
         }
         let tr=monitor.strings
         let title:String
@@ -78,7 +115,9 @@ import AppKit
         if imageChanged || titleChanged {
             let position:NSControl.ImagePosition = iconOnly ? .imageOnly : .imageLeading
             if item?.button?.imagePosition != position {item?.button?.imagePosition=position}
+            rotor?.needsLayout=true
         }
+        rotor?.configure(rpm:rpm,color:.labelColor)
         if lastTip != tip {
             item?.button?.toolTip=tip
             lastTip=tip

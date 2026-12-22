@@ -388,6 +388,7 @@ import Cocoa
         channel?.finish()
         #else
         host.detach()
+        menuBar.remove()
         monitor.shutdown()
         #endif
     }

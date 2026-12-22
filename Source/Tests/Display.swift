@@ -119,17 +119,42 @@ final class NSWorkspace {
         event(NSWindow.didDeminiaturizeNotification)
         require(running(),"restore")
         print("PASS: two native layers, one idle fan, occlusion, minimize and restore")
+        let status=RotorView(frame:NSRect(x:0,y:30,width:22,height:22))
+        status.menuSymbol=NSImage(systemSymbolName:"fanblades",accessibilityDescription:nil)!
+        w.contentView!.addSubview(status)
+        let blades=status.layer!.sublayers!.first!
+        status.configure(rpm:2400,color:.labelColor)
+        require(animation(blades)?.duration==4 && blades.contents != nil,"small status rotor")
+        status.configure(rpm:4800,color:.labelColor)
+        require(animation(blades)?.duration==2,"tachometer drives visual speed")
+        let initial=animation(blades)!.beginTime
+        status.configure(rpm:4810,color:.labelColor)
+        require(animation(blades)?.beginTime==initial,"ignore status tachometer jitter")
+        for reduced in [true,false] {
+            NSWorkspace.shared.accessibilityDisplayShouldReduceMotion=reduced
+            ws.post(name:NSWorkspace.accessibilityDisplayOptionsDidChangeNotification,object:nil)
+            require((animation(blades)==nil)==reduced,"status respects Reduce Motion")
+        }
+        w.covered=true
+        event(NSWindow.didChangeOcclusionStateNotification)
+        require(animation(blades)==nil,"hidden status item")
+        w.covered=false
+        event(NSWindow.didChangeOcclusionStateNotification)
+        require(animation(blades) != nil,"visible status item")
+        print("PASS: status rotor speed, jitter, visibility and live Reduce Motion")
         ws.post(name:NSWorkspace.screensDidSleepNotification,object:nil)
-        require(stopped(),"display sleep")
+        require(stopped() && animation(blades)==nil,"display sleep")
         ws.post(name:NSWorkspace.willSleepNotification,object:nil)
         ws.post(name:NSWorkspace.screensDidWakeNotification,object:nil)
         require(stopped(),"display wakes during system sleep")
         ws.post(name:NSWorkspace.didWakeNotification,object:nil)
-        require(running(),"awake")
+        require(running() && animation(blades) != nil,"awake")
         ws.post(name:NSWorkspace.sessionDidResignActiveNotification,object:nil)
-        require(stopped(),"inactive user")
+        require(stopped() && animation(blades)==nil,"inactive user")
         ws.post(name:NSWorkspace.sessionDidBecomeActiveNotification,object:nil)
-        require(running(),"active user")
+        require(running() && animation(blades) != nil,"active user")
+        status.removeFromSuperview()
+        require(animation(blades)==nil,"status detached")
         event(NSWindow.willCloseNotification)
         require(stopped(),"window close")
         l.removeFromSuperview()

@@ -61,8 +61,54 @@ import AppKit
         precondition(menu.item?.button?.title==" 50°" && !Monitor().showPower)
         precondition(m.requested && m.threshold==threshold && m.curve==curve && m.history.count==history)
         print("PASS: live remove, icon without readings, restore title, independent power setting")
+        let button=menu.item!.button!
+        func rotor()->RotorView? {button.subviews.compactMap{$0 as? RotorView}.first}
+        let snapshot=m.current!
+        let phase=m.phase
+        precondition(rotor() != nil && rotor()!.hitTest(.zero)==nil)
+        let stableTitle=button.title
+        m.current!.left.rpm=0
+        m.current!.right.rpm=0
+        m.phase = .running
+        render()
+        precondition(rotor()==nil && button.image != nil && button.title==stableTitle)
+        m.phase = .off
+        m.current!.right.rpm=3150
+        render()
+        precondition(MenuBarItem.fastestRPM(m.current,nil)==3150 && rotor() != nil)
+        m.current!.left.rpm=4700
+        precondition(MenuBarItem.fastestRPM(m.current,nil)==4700)
+        m.current!.left.rpm = .nan
+        m.current!.right.rpm = .infinity
+        render()
+        precondition(rotor()==nil && button.title==stableTitle)
+        m.current=nil
+        render()
+        precondition(rotor()==nil)
+        var portable=Telemetry()
+        precondition(MenuBarItem.fastestRPM(nil,portable)==0)
+        portable.fans=[]
+        precondition(MenuBarItem.fastestRPM(nil,portable)==0)
+        portable.fans=[FanDisplay(0,1200,nil,nil)]
+        precondition(MenuBarItem.fastestRPM(nil,portable)==1200)
+        portable.fans?.append(contentsOf:[FanDisplay(1,nil,nil,nil),FanDisplay(2,3500,nil,nil)])
+        precondition(MenuBarItem.fastestRPM(nil,portable)==3500)
+        m.current=snapshot
+        m.phase=phase
+        m.covered=true
+        render()
+        precondition(rotor()==nil)
+        m.covered=false
+        render()
+        precondition(rotor() != nil)
+        m.menuBarMode = .icon
+        precondition(rotor() != nil && button.title.isEmpty)
+        m.menuBarMode = .readings
+        precondition(rotor() != nil && button.title==stableTitle)
+        print("PASS: menu rotation follows measured RPM under automatic and manual cooling, including fanless and missing data")
         m.note = .releaseFailed
         m.menuBarMode = .icon
+        precondition(rotor()==nil && button.image != nil)
         precondition(menu.item?.button?.toolTip?.contains(m.strings.notice(.releaseFailed))==true)
         m.menuBarMode = .hidden
         precondition(menu.item==nil && m.unconfirmedRelease)

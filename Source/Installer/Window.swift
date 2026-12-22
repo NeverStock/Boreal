@@ -10,7 +10,7 @@ import SwiftUI
     var languageChanged:(()->Void)?
     private let defaults:UserDefaults
     private let root:URL
-    static let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "2.28"
+    static let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "2.29"
     @Published var progress:Stage?
     @Published var outcome:Outcome?
     @Published var problem:SetupIssue?

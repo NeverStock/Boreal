@@ -4,7 +4,7 @@
 
 Boreal targets macOS 13 or later for monitoring. The app adapts to what each Mac reports. A working build, a readable temperature and permission to change fan speeds are three separate checks.
 
-## Evidence for version 2.28
+## Evidence for version 2.29
 
 | Hardware | Monitoring evidence | Fan control |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ The privileged installer still needs full testing on a dedicated Mac. Virtual ma
 ## Reading the display
 
 - The fan section is hidden on fanless models. A single fan has a centered indicator. Larger configurations use a grid with up to six indicators per page. Simulations cover zero through sixteen fans.
+- In the menu bar, the icon follows the fastest valid fan reading. It stops when no fan reports a positive speed. Open the window to distinguish stopped fans from missing readings.
 - **0 RPM** means the sensor reported a stopped fan. A dash indicates an unavailable value. Missing temperature samples leave gaps in the graph.
 - CPU and GPU labels refer to the sensors macOS makes available. Nearby sensors can differ from the temperature inside the chip. The sensor interface is undocumented and can change with system updates.
 - On supported Apple silicon systems, watts represent estimated chip power at that moment. This value differs from rated TDP, whole-system power and battery drain. Intel builds omit SoC power.

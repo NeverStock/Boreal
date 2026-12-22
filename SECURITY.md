@@ -1,14 +1,14 @@
 # Security and release status
 
-The [Boreal 2.28 release](https://github.com/NeverStock/Boreal/releases/tag/v2.28) includes an experimental DMG and matching source code. There is no automatic updater or cloud service. The installer and app use ad hoc signatures, which cannot establish the publisher's identity. There is no Developer ID signature or Apple notarization. The optional control and removal packages are unsigned and require administrator approval. Choose **Monitoring** for a user-only installation without a privileged service.
+The [Boreal 2.29 release](https://github.com/NeverStock/Boreal/releases/tag/v2.29) includes an experimental DMG and matching source code. There is no automatic updater or cloud service. The installer and app use ad hoc signatures, which cannot establish the publisher's identity. There is no Developer ID signature or Apple notarization. The optional control and removal packages are unsigned and require administrator approval. Choose **Monitoring** for a user-only installation without a privileged service.
 
 The SHA-256 file helps detect download errors. A checksum hosted alongside the DMG cannot authenticate the publisher. If you downloaded both files into Downloads, you can check your copy in Terminal.
 
 ```sh
-cd ~/Downloads && shasum -a 256 -c Boreal-2.28.dmg.sha256
+cd ~/Downloads && shasum -a 256 -c Boreal-2.29.dmg.sha256
 ```
 
-Expect `Boreal-2.28.dmg: OK`. Stop if the check fails, the origin is unclear or macOS reports malware or damage. A local Gatekeeper assessment rejected both the installer and the app. Keep system protections enabled. Read [Apple’s guidance on opening apps](https://support.apple.com/en-us/102445) before deciding whether to trust this build.
+Expect `Boreal-2.29.dmg: OK`. Stop if the check fails, the origin is unclear or macOS reports malware or damage. A local Gatekeeper assessment rejected both the installer and the app. Keep system protections enabled. Read [Apple’s guidance on opening apps](https://support.apple.com/en-us/102445) before deciding whether to trust this build.
 
 ## Reporting
 

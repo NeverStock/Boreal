@@ -2,6 +2,16 @@
 
 [Overview](README.md) / [Build and run](README.md#try-boreal)
 
+## 2.29 (build 37) — animated menu bar fan
+
+The [v2.29 release](https://github.com/NeverStock/Boreal/releases/tag/v2.29) includes a universal DMG for macOS 13 and later, the matching source code and SHA-256 files.
+
+- The menu bar icon spins in both icon-only and readings modes, even with the main window closed. It follows the fastest measured fan whether macOS or Boreal controls cooling. The numbers remain stationary.
+- The animation stops when all fans stop or no valid speed is available. It pauses when the icon is hidden, the display sleeps or Reduce Motion is enabled. An unconfirmed return to automatic cooling still takes priority over the fan icon.
+- The icon uses Core Animation and existing sensor readings. It adds no polling timer. Fan control, safety thresholds and sensor polling intervals are unchanged from 2.28.
+
+The experimental installer has no Developer ID signature or Apple notarization. See [security and testing limits](SECURITY.md).
+
 ## 2.28 (build 36) — experimental DMG
 
 The [v2.28 release](https://github.com/NeverStock/Boreal/releases/tag/v2.28) includes a prebuilt universal DMG, the corresponding source code and SHA-256 files. The installer supports 16 languages and requires no developer tools. Boreal is licensed under [GPL-3.0-only](LICENSE).

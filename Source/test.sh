@@ -58,7 +58,7 @@ swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift 
 "$tmp/blocked" -coolingRequested YES
 swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift Engine.swift DisplayState.swift Login.swift Monitor.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift Preferences.swift WindowLink.swift PanelHost.swift Tests/WindowTests.swift "$tmp/Stub.o" "$tmp/Survey.o" -framework AppKit -framework IOKit -framework QuartzCore -o "$tmp/windows"
 "$tmp/windows" -coolingRequested YES
-swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift Engine.swift DisplayState.swift Login.swift Monitor.swift Portable.swift Throttling.swift MenuBar.swift Tests/MenuBarTests.swift "$tmp/Stub.o" "$tmp/Survey.o" -framework AppKit -o "$tmp/menu"
+swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift Engine.swift DisplayState.swift Login.swift Monitor.swift Portable.swift Throttling.swift FanRotor.swift MenuBar.swift Tests/MenuBarTests.swift "$tmp/Stub.o" "$tmp/Survey.o" -framework AppKit -framework QuartzCore -o "$tmp/menu"
 "$tmp/menu" -coolingRequested YES
 for mode in client controller; do
     units=(Board.c Link.c)

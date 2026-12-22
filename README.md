@@ -12,11 +12,13 @@
 
 **Boreal** is a free, open-source macOS menu bar app for tracking CPU and GPU temperatures, fan speeds, chip power and signs of throttling. Its native AppKit window shows the last minute of readings. Close it to release the window process and keep monitoring in the background.
 
+**New in 2.29** — The menu bar fan now spins when a sensor reports that a fan is running, even with the window closed. Its speed follows the fastest fan. The numbers stay still. [See what changed](CHANGELOG.md).
+
 **Monitoring works without administrator privileges.** macOS controls the fans by default. Sensor availability varies by Mac.
 
 **Experimental fan control** is limited to the MacBook Pro M5 Pro with model identifier `Mac17,9`. An adjustable fan curve lets you start cooling earlier to help lower peak SoC temperatures during long builds, renders and games. Expect more fan noise under sustained load. The temperature setting cannot guarantee a ceiling.
 
-**[2.28 (build 36)](https://github.com/NeverStock/Boreal/releases/tag/v2.28)** &nbsp; / &nbsp; macOS 13+ &nbsp; / &nbsp; Apple silicon and Intel &nbsp; / &nbsp; [GPL-3.0-only](LICENSE)
+**[2.29 (build 37)](https://github.com/NeverStock/Boreal/releases/tag/v2.29)** &nbsp; / &nbsp; macOS 13+ &nbsp; / &nbsp; Apple silicon and Intel &nbsp; / &nbsp; [GPL-3.0-only](LICENSE)
 
 <p align="center">
   <img src="images/monitoring.png" width="54%" alt="Monitoring on a simulated Mac mini with one fan, two temperature traces and an SoC power reading">
@@ -28,7 +30,7 @@
 
 ## Try Boreal
 
-**[Download Boreal 2.28 for Mac (experimental DMG)](https://github.com/NeverStock/Boreal/releases/download/v2.28/Boreal-2.28.dmg)** &nbsp; / &nbsp; [SHA-256](https://github.com/NeverStock/Boreal/releases/download/v2.28/Boreal-2.28.dmg.sha256) &nbsp; / &nbsp; [Release notes](https://github.com/NeverStock/Boreal/releases/tag/v2.28)
+**[Download Boreal 2.29 for Mac (experimental DMG)](https://github.com/NeverStock/Boreal/releases/download/v2.29/Boreal-2.29.dmg)** &nbsp; / &nbsp; [SHA-256](https://github.com/NeverStock/Boreal/releases/download/v2.29/Boreal-2.29.dmg.sha256) &nbsp; / &nbsp; [Release notes](https://github.com/NeverStock/Boreal/releases/tag/v2.29)
 
 The installer includes the app for Apple silicon and Intel. No Xcode, developer tools or compilation are required.
 
@@ -43,7 +45,7 @@ The optional [fan control installation](CONTROL.md) is for testing on the verifi
 
 ## Build from source
 
-For a local build, use macOS 13 or later with recent Apple Command Line Tools. The [v2.28 source archive](https://github.com/NeverStock/Boreal/releases/download/v2.28/Boreal-2.28-GitHub.zip) corresponds to the experimental DMG.
+For a local build, use macOS 13 or later with recent Apple Command Line Tools. The [v2.29 source archive](https://github.com/NeverStock/Boreal/releases/download/v2.29/Boreal-2.29-GitHub.zip) corresponds to the experimental DMG.
 
 Download the source from **Code → Download ZIP** or clone the repository. Extract the archive, review the code and quit any running copy of Boreal. In Terminal, go to the project folder containing this README and run these commands as your regular user.
 
