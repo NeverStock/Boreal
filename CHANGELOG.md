@@ -1,6 +1,6 @@
 # Boreal release notes
 
-[Overview](README.md) / [Build and run](README.md#try-boreal)
+[Overview](README.md) / [Get started](README.md#get-started)
 
 ## 2.29 (build 37) — animated menu bar fan
 
@@ -40,4 +40,4 @@ The [v2.28 release](https://github.com/NeverStock/Boreal/releases/tag/v2.28) inc
 
 The [compatibility matrix](COMPATIBILITY.md) describes the physical Mac, simulated layouts and Intel checks. A standard local build monitors without administrator access. Experimental control requires native arm64 on Mac17,9, a protected installation, approval and live hardware checks.
 
-The experimental installer has no Developer ID signature or Apple notarization. See [security and recovery](SECURITY.md) before installing. Performance numbers in the [M5 Pro benchmark](README.md#m5-pro-benchmark) come from Boreal 2.20.
+The experimental installer has no Developer ID signature or Apple notarization. See [security and recovery](SECURITY.md) before installing. Performance numbers in the [M5 Pro benchmark](docs/benchmark.md) come from Boreal 2.20.
