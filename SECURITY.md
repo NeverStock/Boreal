@@ -1,14 +1,14 @@
 # Security and release status
 
-The [Boreal 2.29 release](https://github.com/NeverStock/Boreal/releases/tag/v2.29) includes an experimental DMG and matching source code. There is no automatic updater or cloud service. The installer and app use ad hoc signatures, which cannot establish the publisher's identity. There is no Developer ID signature or Apple notarization. The optional control and removal packages are unsigned and require administrator approval. Choose **Monitoring** for a user-only installation without a privileged service.
+The [Boreal 2.30 release](https://github.com/NeverStock/Boreal/releases/tag/v2.30) includes an experimental DMG and matching source code. Updates require separate approval for download and for opening the installer. The installer and app use ad hoc signatures, which cannot establish the publisher's identity. There is no Developer ID signature or Apple notarization. The optional control and removal packages are unsigned and require administrator approval. Choose **Monitoring** for a user-only installation without a privileged service.
 
 The SHA-256 file helps detect download errors. A checksum hosted alongside the DMG cannot authenticate the publisher. If you downloaded both files into Downloads, you can check your copy in Terminal.
 
 ```sh
-cd ~/Downloads && shasum -a 256 -c Boreal-2.29.dmg.sha256
+cd ~/Downloads && shasum -a 256 -c Boreal-2.30.dmg.sha256
 ```
 
-Expect `Boreal-2.29.dmg: OK`. Stop if the check fails, the origin is unclear or macOS reports malware or damage. A local Gatekeeper assessment rejected both the installer and the app. Keep system protections enabled. Read [Apple’s guidance on opening apps](https://support.apple.com/en-us/102445) before deciding whether to trust this build.
+Expect `Boreal-2.30.dmg: OK`. Stop if the check fails, the origin is unclear or macOS reports malware or damage. A local Gatekeeper assessment rejected both the installer and the app. Keep system protections enabled. Read [Apple’s guidance on opening apps](https://support.apple.com/en-us/102445) before deciding whether to trust this build.
 
 ## Reporting
 
@@ -17,6 +17,16 @@ Use **Security → Report a vulnerability** if the repository offers private rep
 If private reporting is unavailable, request a private channel from the maintainer without describing the issue publicly. Keep sensitive details out of public issues, pull requests and build logs. Avoid tests that could affect cooling or damage hardware.
 
 For a missing sensor or a display issue, see [compatibility reports](COMPATIBILITY.md). For unexpected cooling behavior, stop the workload and see [failure and recovery](CONTROL.md#failure-and-recovery).
+
+## Release checks
+
+Boreal checks the [latest public release](https://api.github.com/repos/NeverStock/Boreal/releases/latest) once a day by default. Disable **Check for updates daily** in Settings to use manual checks only. The first automatic check is scheduled shortly after launch. Subsequent launches respect the saved deadline. Automatic failures are silent.
+
+The request runs as the current user in a separate, short-lived instance of BorealPanel. The owner supplies the language, appearance and check mode locally. This instance has no sensor client or privileged connection. It receives no readings. The owner accepts no update commands from it. The ephemeral network session uses no stored cookies or credentials. GitHub and its delivery service can see connection details such as the IP address. Boreal sends no sensor data or persistent user identifier.
+
+The checker accepts a newer numeric release with one matching DMG, a bounded size and a GitHub SHA-256 digest. It ignores drafts and prereleases. Download requires a click. The client allows only the expected GitHub URL and a redirect to GitHub’s release asset host for this repository. It checks size and digest, marks the private temporary copy as quarantined and verifies it again before mounting it read-only. Only **Open Installer** requests a launch through macOS after checking the bundle identifier, version and signature integrity. The user must still confirm the upgrade in the installer.
+
+The metadata and binary share the same trust source. These checks cannot protect against a compromised release account or establish a developer identity. Gatekeeper may block the launch. Keep system protections enabled. No background installation or replacement of protected files takes place.
 
 ## Trust boundaries
 

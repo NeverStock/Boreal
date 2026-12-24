@@ -28,6 +28,7 @@
 - **Menu bar.** Show live readings, keep just the fan icon or hide the item. The icon follows the fastest fan and pauses when hidden or when Reduce Motion is on.
 - **Throttling.** <a name="is-my-mac-throttling"></a>Click the [status below the chart](docs/guide.md#is-my-mac-throttling) to see which limits macOS reports and when Boreal suspects a CPU slowdown.
 - **Background monitoring.** Closing the last window frees the memory used by the window process. Monitoring continues in the menu bar.
+- **Updates.** Boreal checks GitHub daily. Read the release notes, then choose whether to download the update and open the installer. You can [disable automatic checks](docs/guide.md#check-for-updates) in Settings.
 - **Optional cooling.** On the M5 Pro MacBook Pro (`Mac17,9`), an experimental fan curve can start cooling earlier to reduce peak chip temperatures. Expect more fan noise under sustained load.
 
 <a name="m5-pro-benchmark"></a>In a [three-minute M5 Pro test](docs/benchmark.md), the Mac completed **8.8% more work** with Boreal 2.20 controlling the fans than with macOS in control. CPU temperatures were similar, and both fans ran near maximum speed with Boreal.

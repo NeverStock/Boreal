@@ -254,6 +254,16 @@ import AppKit
             autoreleasepool {
                 let prefs=Preferences(model)
                 released=prefs
+                let before=sent.count
+                let checks:NSSwitch=control(prefs,"checks:")
+                checks.state = .off
+                invoke(prefs,"checks:")
+                invoke(prefs,"checkNow")
+                precondition(!model.updateChecks && sent.count==before+2)
+                guard case .checkNow=sent.last! else {preconditionFailure()}
+                let on:NSSwitch=control(prefs,"checks:")
+                on.state = .on
+                invoke(prefs,"checks:")
                 let viewport=FormViewport(prefs)
                 let menu:NSPopUpButton=control(prefs,"menuMode:")
                 menu.selectItem(withTag:2)

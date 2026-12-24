@@ -6,7 +6,7 @@ import Darwin
 // by the child, as fd 0. No listening socket, filesystem name or discovery.
 // Run exclusively on the main queue. A stuck peer must never stall a fan poll.
 final class WindowLink {
-    static let version=2
+    static let version=3
     static let limit=24*1024
     private let source:DispatchSourceRead
     private let fd:Int32
@@ -108,6 +108,7 @@ enum WindowCommand:Codable {
     case ready,visible(Bool,occluded:Bool),preferences(Bool)
     case threshold(Int),rule(enabled:Bool,gap:Int),curve(FanCurve)
     case power(Bool),menu(MenuBarMode),login(Bool),language(LanguageChoice),appearance(AppTheme)
+    case updateChecks(Bool),checkNow
     case arm,stop,test,testOnly,cancelTest,quit,closed
 
     func valid(control:Bool)->Bool {
@@ -117,7 +118,7 @@ enum WindowCommand:Codable {
         case .curve(let x):return control && x.valid
         case .arm,.stop,.test,.testOnly,.cancelTest:return control
         case .visible(let visible,let occluded):return !visible || !occluded
-        case .ready,.preferences,.power,.menu,.login,.language,.appearance,.quit,.closed:return true
+        case .ready,.updateChecks,.checkNow,.preferences,.power,.menu,.login,.language,.appearance,.quit,.closed:return true
         }
     }
 }
@@ -139,6 +140,7 @@ struct WindowOptions:Codable,Equatable {
     let theme:AppTheme
     let menu:MenuBarMode
     let curve:FanCurve
+    var updateChecks=true
     var valid:Bool {
         CoolingPolicy.choices.contains(threshold) && curve.valid && ReturnRule.range.contains(gap)
     }

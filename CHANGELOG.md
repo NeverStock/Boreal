@@ -2,6 +2,14 @@
 
 [Overview](README.md) / [Get started](README.md#get-started)
 
+## 2.30 (build 38) — in-app update checks
+
+- Check GitHub once a day or choose **Check for Updates…** from Settings or the menu bar shortcut menu. Automatic checks can be turned off.
+- Review release notes and download size in Boreal. Download only on request. Choose **Later** to keep the current version.
+- Boreal verifies the download and offers to open **Boreal Installer**. Updating a protected installation still requires administrator approval.
+
+See the [update guide](docs/guide.md#check-for-updates) and [security notes](SECURITY.md#release-checks). The [experimental DMG](https://github.com/NeverStock/Boreal/releases/tag/v2.30) has no Developer ID signature or Apple notarization.
+
 ## 2.29 (build 37) — animated menu bar fan
 
 The [v2.29 release](https://github.com/NeverStock/Boreal/releases/tag/v2.29) includes a universal DMG for macOS 13 and later, the matching source code and SHA-256 files.

@@ -63,6 +63,16 @@ struct PresentationCadence {
 
 final class Monitor:ObservableObject {
     private var cadence=PresentationCadence()
+    var rescheduleUpdates:((Bool)->Void)?
+    var manualCheck:(()->Void)?
+    var updateChecks = !UserDefaults.standard.bool(forKey:"disableReleaseChecks") {
+        didSet {
+            guard oldValue != updateChecks,!preview else {return}
+            UserDefaults.standard.set(!updateChecks,forKey:"disableReleaseChecks")
+            rescheduleUpdates?(updateChecks)
+        }
+    }
+    func checkNow() {if !preview {manualCheck?()}}
     let sensorUpdates=SensorUpdates()
     // Publish one complete snapshot only while the panel can display it.
     // The status item is independent and receives only the changed callback.

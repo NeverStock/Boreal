@@ -23,7 +23,8 @@ for cpu in arm64 x86_64; do
     lipo "$exe" -verify_arch "$cpu"
     symbols=$(nm -arch "$cpu" "$exe")
     if grep -Eq ' (_setFanTarget|_giveBack|_supervise|_worker)$' <<<"$symbols"; then exit 1; fi
-    echo "PASS: $cpu client contains no fan write or supervisor functions"
+    if grep -Fq 'URLSession' <<<"$symbols"; then exit 1; fi
+    echo "PASS: $cpu client contains no URLSession, fan write or supervisor functions"
 done
 [[ $("$exe" --service-status) == "fans=unavailable login=-1" ]]
 if "$exe" --verify-service; then exit 1; fi
@@ -35,3 +36,7 @@ if [[ $(uname -m) == x86_64 ]]; then
     if "$exe" --check-hardware; then exit 1; fi
     echo "PASS: Intel process cannot enable control"
 fi
+rc=0
+"$panel" --updates </dev/null || rc=$?
+[[ $rc == 64 ]]
+echo "PASS: update interface refuses an ordinary stdin without the private channel"

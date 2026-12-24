@@ -4,7 +4,7 @@
 
 Boreal targets macOS 13 or later for monitoring. The app adapts to what each Mac reports. A working build, a readable temperature and permission to change fan speeds are three separate checks.
 
-## Evidence for version 2.29
+## Evidence for version 2.30
 
 | Hardware | Monitoring evidence | Fan control |
 | --- | --- | --- |

@@ -9,7 +9,7 @@ final class Preferences:NativeForm {
         let language:LanguageChoice
         let theme:AppTheme
         let menu:MenuBarMode
-        let login,failed,power,showSwitch:Bool
+        let login,failed,power,updateChecks,showSwitch:Bool
     }
     private var displayed:Options?
     init(_ monitor:Monitor) {
@@ -46,7 +46,7 @@ final class Preferences:NativeForm {
         let theme=AppTheme.saved
         #endif
         let key=Options(tr:tr,language:m.language,theme:theme,menu:m.menuBarMode,login:m.login,
-            failed:m.note == .loginError,power:m.showPower,
+            failed:m.note == .loginError,power:m.showPower,updateChecks:m.updateChecks,
             showSwitch:m.menuBarMode == .readings && (!m.monitoring || m.watts != nil || m.showPower))
         guard displayed != key else {return}
         displayed=key
@@ -71,7 +71,15 @@ final class Preferences:NativeForm {
         picker(tr.language,LanguageChoice.allCases,m.language,{$0.title(tr)},#selector(language(_:)),y,separate:true)
         divider(32,y+37,396)
         picker(tr.appearance,AppTheme.allCases,theme,{$0.title(tr)},#selector(appearanceChoice(_:)),y+37)
-        y=max(313,y+94)
+        y+=90
+        card(20,y,420,74)
+        label(tr.updates.daily,32,y+10,344)
+        toggle(tr.updates.daily,#selector(checks(_:)),390,y+8,key.updateChecks,small:true)
+        divider(32,y+37,396)
+        let buttonWidth=min(307,max(105,measure(tr.updates.check)+34))
+        label("GitHub",32,y+47,88,12,.regular,true)
+        push(tr.updates.check,#selector(checkNow),433-buttonWidth,y+42,buttonWidth)
+        y+=94
         divider(0,y,460)
         let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? ""
         label("Boreal "+version,20,y+21,152,12,.regular,true)
@@ -79,6 +87,8 @@ final class Preferences:NativeForm {
         push(tr.quit,#selector(quit),445-width,y+15,width)
         fit(y+57)
     }
+    @objc private func checks(_ sender:NSSwitch) {m.updateChecks=sender.state == .on;sync()}
+    @objc private func checkNow() {m.checkNow()}
     @objc private func login(_ s:NSSwitch) {
         m.setLogin(s.state == .on)
         s.state=m.login ? .on:.off

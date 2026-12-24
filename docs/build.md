@@ -4,11 +4,11 @@ Use macOS 13 or later and recent Apple Command Line Tools. Open Terminal in the 
 
 ## Get the source
 
-For the code that produced the 2.29 disk image, download the [source archive](https://github.com/NeverStock/Boreal/releases/download/v2.29/Boreal-2.29-GitHub.zip) and its [SHA-256 file](https://github.com/NeverStock/Boreal/releases/download/v2.29/Boreal-2.29-GitHub.zip.sha256). Check the archive before extracting it.
+For the code that produced the 2.30 disk image, download the [source archive](https://github.com/NeverStock/Boreal/releases/download/v2.30/Boreal-2.30-GitHub.zip) and its [SHA-256 file](https://github.com/NeverStock/Boreal/releases/download/v2.30/Boreal-2.30-GitHub.zip.sha256). Check the archive before extracting it.
 
 ```sh
 cd ~/Downloads
-shasum -a 256 -c Boreal-2.29-GitHub.zip.sha256
+shasum -a 256 -c Boreal-2.30-GitHub.zip.sha256
 ```
 
 For the current development version, use **Code → Download ZIP** or clone the repository. Review the scripts before running them.

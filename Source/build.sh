@@ -31,8 +31,8 @@ for arch in "${archs[@]}"; do
     for f in "${files[@]}"; do
         clang -target "$triple" -std=c11 -O2 -Wall -Wextra -Werror -c "$f.c" -o "$tmp/$arch/$f.o"
     done
-    shared=(Policy.swift Languages.swift Translation.swift DisplayState.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift Preferences.swift WindowLink.swift main.swift)
-    swiftc -target "$triple" "${swiftOptions[@]}" -D BOREAL_PANEL -import-objc-header Link.h "${shared[@]}" PanelModel.swift -framework IOKit -framework QuartzCore -framework AppKit -o "$tmp/panel-$arch"
+    shared=(Policy.swift Languages.swift Translation.swift DisplayState.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift UpdateLabels.swift Preferences.swift WindowLink.swift UpdateSchedule.swift main.swift)
+    swiftc -target "$triple" "${swiftOptions[@]}" -D BOREAL_PANEL -import-objc-header Link.h "${shared[@]}" PanelModel.swift Release.swift ReleaseNetwork.swift UpdateImage.swift UpdateWindow.swift -framework IOKit -framework QuartzCore -framework AppKit -o "$tmp/panel-$arch"
     swiftc -target "$triple" "${swiftOptions[@]}" -import-objc-header Link.h "${shared[@]}" Engine.swift Login.swift Monitor.swift MenuBar.swift PanelHost.swift "$tmp/$arch"/*.o -Xlinker -weak-lIOReport -framework IOKit -framework QuartzCore -framework AppKit -o "$tmp/gui-$arch"
 done
 lipo -create "$tmp"/panel-* -output "$contents/MacOS/BorealPanel"

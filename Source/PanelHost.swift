@@ -23,10 +23,13 @@ import Combine
     var quit:(()->Void)?
     init(_ monitor:Monitor) {self.monitor=monitor}
 
-    private func start(_ action:WindowAction)->Bool {
-        guard let exe=Bundle.main.executableURL else {return false}
+    var panelURL:URL? {
+        guard let exe=Bundle.main.executableURL else {return nil}
         let url=exe.deletingLastPathComponent().appendingPathComponent("BorealPanel")
-        guard validPanel(url.path),let (channel,input)=WindowLink.pair() else {return false}
+        return validPanel(url.path) ? url:nil
+    }
+    private func start(_ action:WindowAction)->Bool {
+        guard let url=panelURL,let (channel,input)=WindowLink.pair() else {return false}
         let child=Process()
         child.executableURL=url
         child.arguments=["--panel"]
@@ -97,7 +100,7 @@ import Combine
         let m=monitor,r=m.throttle.reading
         let options=WindowOptions(login:m.login,showPower:m.showPower,threshold:m.threshold,gap:m.returnRule.gap,
             automatic:m.returnRule.enabled,language:m.language,strings:m.strings,theme:appearance,
-            menu:m.menuBarMode,curve:m.curve)
+            menu:m.menuBarMode,curve:m.curve,updateChecks:m.updateChecks)
         // Preferences only need settings, sensor availability and notices.
         // Leave lastSent untouched so a revealed panel gets the full gap.
         if !visible,preferences,action==nil,let sent,sent.ack==acknowledged,
@@ -148,6 +151,8 @@ import Combine
         case .menu(let value):monitor.menuBarMode=value
         case .power(let value):monitor.showPower=value
         case .login(let value):monitor.setLogin(value)
+        case .updateChecks(let value):monitor.updateChecks=value
+        case .checkNow:monitor.checkNow()
         case .language(let choice):monitor.setLanguage(choice)
         case .appearance(let value):
             appearance=value

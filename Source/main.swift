@@ -17,6 +17,7 @@ import Cocoa
     private var lastVisibility:(Bool,Bool)?
     private var closing=false
     #else
+    private let updates=UpdateSchedule()
     private lazy var host=PanelHost(monitor)
     private let menuBar = MenuBarItem()
     private var reportedHiddenWarning = false
@@ -72,6 +73,10 @@ import Cocoa
             host.fallback = { [weak self] in self?.display($0) }
             host.quit = {NSApp.terminate(nil)}
             monitor.throttle.changed = { [weak self] in self?.host.changed(); self?.refreshForms() }
+            updates.check={ [weak self] in self?.requestUpdate(false) }
+            monitor.manualCheck={ [weak self] in self?.requestUpdate(true) }
+            monitor.rescheduleUpdates={ [weak self] in self?.updates.schedule($0) }
+            updates.schedule(monitor.updateChecks)
             quick.delegate=self
             monitor.changed = { [weak self] in self?.refresh() }
             refresh()
@@ -115,6 +120,7 @@ import Cocoa
         let appMenu = NSMenu()
         appMenu.addItem(withTitle:tr.open,action:#selector(show),keyEquivalent:"1").target=self
         appMenu.addItem(withTitle:tr.settings+"…",action:#selector(showSettings),keyEquivalent:",").target=self
+        appMenu.addItem(withTitle:tr.updates.check,action:#selector(checkNow),keyEquivalent:"").target=self
         appMenu.addItem(withTitle:tr.close,action:#selector(NSWindow.performClose(_:)),keyEquivalent:"w")
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle:tr.quit,action:#selector(quit),keyEquivalent:"q").target=self
@@ -337,7 +343,19 @@ import Cocoa
         }
         menu.addItem(.separator())
         menu.addItem(withTitle:tr.settings+"…",action:#selector(showSettings),keyEquivalent:",").target=self
+        menu.addItem(withTitle:tr.updates.check,action:#selector(checkNow),keyEquivalent:"").target=self
         menu.addItem(withTitle:tr.quit,action:#selector(quit),keyEquivalent:"q").target=self
+    }
+    private func requestUpdate(_ manual:Bool) {
+        guard manual || (!monitor.unconfirmedRelease && !monitor.testing) else {return}
+        guard let url=host.panelURL,updates.start(executable:url,manual:manual,language:tr,theme:AppTheme.saved) else {
+            if manual {
+                let alert=NSAlert()
+                alert.messageText=tr.updates.failure
+                alert.runModal()
+            }
+            return
+        }
     }
     @objc func toggle() {
         if NSApp.currentEvent?.type == .rightMouseUp || NSApp.currentEvent?.modifierFlags.contains(.control) == true {
@@ -348,6 +366,7 @@ import Cocoa
     @objc func endTest() {monitor.cancelTest()}
     @objc func disarm() { monitor.stop() }
     #endif
+    @objc private func checkNow() {monitor.checkNow()}
     @objc func show() {present(.panel)}
     @objc private func showSettings() {present(.settings)}
     private func present(_ action:WindowAction) {
@@ -387,6 +406,7 @@ import Cocoa
         channel?.disconnected=nil
         channel?.finish()
         #else
+        updates.shutdown()
         host.detach()
         menuBar.remove()
         monitor.shutdown()
@@ -397,7 +417,12 @@ import Cocoa
 // Maintenance modes do not start the UI and never request manual fan control.
 if geteuid()==0 || geteuid() != getuid() {exit(1)}
 #if BOREAL_PANEL
-guard CommandLine.arguments==[CommandLine.arguments[0],"--panel"],getppid()>1 else {exit(64)}
+guard getppid()>1 else {exit(64)}
+if CommandLine.arguments.dropFirst()==["--updates"] {
+    MainActor.assumeIsolated {UpdateWindow.run()}
+    exit(0)
+}
+guard CommandLine.arguments.dropFirst()==["--panel"] else {exit(64)}
 #else
 let action=CommandLine.arguments.dropFirst().first
 let maintenance=["--register-service","--unregister-service","--service-status","--show-settings",

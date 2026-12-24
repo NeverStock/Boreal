@@ -59,6 +59,15 @@ These settings determine when and how fast the fans spin. Boreal leaves the chip
 
 See the [three-minute M5 Pro test](benchmark.md) for temperatures, performance and fan speeds with each controller.
 
+## Check for updates
+
+Starting with version 2.30, Boreal checks GitHub for a newer stable release once a day while the app is running. To turn off automatic checks, open Settings and switch off **Check for updates daily**. You can still click **Check for Updates…** in Settings or right-click the menu bar icon and choose the same command. If you are on 2.29 or earlier, [download the latest installer](https://github.com/NeverStock/Boreal/releases/latest) manually once.
+
+1. Review the versions, notes and file size. Notes use the language of the GitHub release. Choose **Later** to dismiss the offer or **View on GitHub** to inspect the release.
+2. Choose **Download**. Boreal compares the DMG size and SHA-256 with GitHub’s release metadata. This checks file integrity but cannot authenticate the publisher. Read the [security notes](../SECURITY.md#release-checks) first.
+3. If you trust the build, click **Open Installer**. Boreal checks the image again and asks macOS to open the installer. If macOS blocks it, keep Gatekeeper enabled. Stop if there is a warning about malware or damage.
+4. For fan control, first follow the [protected update instructions](../CONTROL.md#set-up-from-the-disk-image) and confirm that macOS controls the fans. Quit Boreal with **⌘Q** before selecting **Update Boreal** in the installer. Administrator approval is required for protected files. Open the updated app, quit the installer and eject the disk.
+
 ## Update or remove Boreal
 
 Keep a trusted copy of the disk image. These instructions apply to **Monitoring** installed in `~/Applications`. For a protected installation with fan control, follow the [system update and recovery steps](../CONTROL.md) instead.

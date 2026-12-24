@@ -127,6 +127,27 @@ import Foundation
         host.changed();spin()
         precondition(messages.count==1 && messages.last?.note == .releaseFailed)
         precondition(!a.closed)
+        var checks=0
+        m.manualCheck={checks+=1}
+        b.post(packet(5,.checkNow))
+        spin()
+        precondition(checks==1 && m.note == .releaseFailed && !a.closed)
+        let now=Date()
+        precondition(UpdateSchedule.delay(next:nil,now:now)==45)
+        precondition(UpdateSchedule.delay(next:now.addingTimeInterval(92000),now:now)==86400)
+        precondition(UpdateSchedule.delay(next:now.addingTimeInterval(7200),now:now)==7200)
+        precondition(UpdateSchedule.delay(next:now.addingTimeInterval(-30),now:now)==45)
+        let name="Boreal.tests."+UUID().uuidString
+        let defaults=UserDefaults(suiteName:name)!
+        defer {defaults.removePersistentDomain(forName:name)}
+        let updater=UpdateSchedule(defaults:defaults)
+        updater.schedule(true)
+        updater.recordAttempt()
+        updater.schedule(false)
+        let date=defaults.object(forKey:UpdateSchedule.key) as! Date
+        precondition(abs(date.timeIntervalSinceNow-86400)<3)
+        updater.shutdown()
+        print("PASS: daily check survives restart, manual check leaves fan warning untouched")
         b.finish()
         print("PASS: compact frames require session options, duplicate refresh coalesces, hidden settings still receive alerts")
         let (out,input)=WindowLink.pair()!

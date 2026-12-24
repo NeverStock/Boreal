@@ -9,6 +9,8 @@ tmp=$(mktemp -d "${TMPDIR:-/tmp}/BorealTests.XXXXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 clang -I. -Wall -Wextra -Werror Tests/Power.c Board.c -framework IOKit -framework CoreFoundation -o "$tmp/power"
 "$tmp/power"
+swiftc -swift-version 5 -warnings-as-errors Release.swift ReleaseNetwork.swift UpdateImage.swift Tests/Releases.swift -o "$tmp/releases"
+"$tmp/releases"
 swiftc Policy.swift Tests/PolicyTests.swift -o "$tmp/policy"
 "$tmp/policy"
 swiftc Policy.swift Tests/Stability.swift -o "$tmp/stability"
@@ -54,9 +56,9 @@ swiftc -swift-version 5 MacCaption.swift FanRotor.swift Tests/Display.swift -fra
 clang -I. -std=c11 -Wall -Wextra -Werror Tests/Survey.c "$tmp/Survey.o" -o "$tmp/survey"
 "$tmp/survey"
 clang -I. -c Tests/NoControl.c -o "$tmp/Blocked.o"
-swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift Engine.swift DisplayState.swift Login.swift Monitor.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift Preferences.swift Tests/Monitoring.swift "$tmp/Blocked.o" "$tmp/Survey.o" -framework AppKit -framework IOKit -framework QuartzCore -o "$tmp/blocked"
+swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift Engine.swift DisplayState.swift Login.swift Monitor.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift UpdateLabels.swift Preferences.swift Tests/Monitoring.swift "$tmp/Blocked.o" "$tmp/Survey.o" -framework AppKit -framework IOKit -framework QuartzCore -o "$tmp/blocked"
 "$tmp/blocked" -coolingRequested YES
-swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift Engine.swift DisplayState.swift Login.swift Monitor.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift Preferences.swift WindowLink.swift PanelHost.swift Tests/WindowTests.swift "$tmp/Stub.o" "$tmp/Survey.o" -framework AppKit -framework IOKit -framework QuartzCore -o "$tmp/windows"
+swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift Engine.swift DisplayState.swift Login.swift Monitor.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift UpdateLabels.swift Preferences.swift WindowLink.swift UpdateSchedule.swift PanelHost.swift Tests/WindowTests.swift "$tmp/Stub.o" "$tmp/Survey.o" -framework AppKit -framework IOKit -framework QuartzCore -o "$tmp/windows"
 "$tmp/windows" -coolingRequested YES
 swiftc -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift Engine.swift DisplayState.swift Login.swift Monitor.swift Portable.swift Throttling.swift FanRotor.swift MenuBar.swift Tests/MenuBarTests.swift "$tmp/Stub.o" "$tmp/Survey.o" -framework AppKit -framework QuartzCore -o "$tmp/menu"
 "$tmp/menu" -coolingRequested YES
@@ -66,7 +68,7 @@ for mode in client controller; do
     clang -std=c11 -Wall -Wextra -Werror -I. Tests/Boundaries.c "${units[@]}" -framework IOKit -framework CoreFoundation -o "$tmp/boundaries"
     "$tmp/boundaries"
 done
-swiftc -D BOREAL_PANEL -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift DisplayState.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift Preferences.swift WindowLink.swift PanelModel.swift Tests/Native.swift -framework AppKit -framework IOKit -framework QuartzCore -o "$tmp/native"
+swiftc -D BOREAL_PANEL -D BOREAL_TESTS -swift-version 5 -import-objc-header Link.h Policy.swift Languages.swift Translation.swift DisplayState.swift Portable.swift Throttling.swift MacCaption.swift FanRotor.swift Chart.swift Controls.swift CurveEditor.swift Panel.swift UpdateLabels.swift Preferences.swift WindowLink.swift PanelModel.swift Tests/Native.swift -framework AppKit -framework IOKit -framework QuartzCore -o "$tmp/native"
 "$tmp/native"
 clang -std=c11 -I. -Wall -Wextra -Wno-unused-parameter -Werror Tests/Lid.c -framework IOKit -framework CoreFoundation -o "$tmp/lid"
 "$tmp/lid"

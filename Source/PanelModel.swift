@@ -28,6 +28,8 @@ final class Monitor {
     }
     var curve=FanCurve() {didSet {if !receiving && oldValue != curve {send(.curve(curve))}}}
     var menuBarMode:MenuBarMode = .readings {didSet {if !receiving && oldValue != menuBarMode {send(.menu(menuBarMode))}}}
+    var updateChecks=true {didSet {if !receiving && oldValue != updateChecks {send(.updateChecks(updateChecks))}}}
+    func checkNow() {send(.checkNow)}
     var showPower=false {didSet {if !receiving && oldValue != showPower {send(.power(showPower))}}}
 
     func setLanguage(_ value:LanguageChoice) {send(.language(value))}
@@ -59,6 +61,7 @@ final class Monitor {
             if returnRule != rule {returnRule=rule}
             if curve != options.curve {curve=options.curve}
             if menuBarMode != options.menu {menuBarMode=options.menu}
+            updateChecks=options.updateChecks
             if showPower != options.showPower {showPower=options.showPower}
             if theme != options.theme {theme=options.theme;theme.apply()}
         }
