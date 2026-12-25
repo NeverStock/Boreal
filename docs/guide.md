@@ -1,83 +1,95 @@
 # Using Boreal
 
+**English** | [Deutsch](guide-de.md) | [Español](guide-es.md) | [Français](guide-fr.md) | [Italiano](guide-it.md) | [Polski](guide-pl.md) | [Português](guide-pt.md) | [Türkçe](guide-tr.md)<br>
+[Русский](guide-ru.md) | [Українська](guide-uk.md) | [Հայերեն](guide-hy.md) | [हिन्दी](guide-hi.md) | [简体中文](guide-zh-Hans.md) | [繁體中文](guide-zh-Hant.md) | [日本語](guide-ja.md) | [한국어](guide-ko.md)
+
 ## Start monitoring
 
-Follow the [installation steps](../README.md#get-started) and choose **Monitoring**. The installer uses your system language. Click the globe to choose another language. The app installs in `~/Applications` and macOS continues to control the fans.
+1. Download the DMG and its SHA-256 file from the [latest release](https://github.com/NeverStock/Boreal/releases/latest). [Check the image](../SECURITY.md) before opening it. This experimental build has no Developer ID or Apple notarization. Keep Gatekeeper enabled. Stop if you distrust the source, the checksum differs or macOS reports malware or damage.
 
-Click the menu bar icon to open Boreal. The chart shows the last minute of CPU and GPU temperatures. The fan indicators show measured speeds in RPM. On supported Apple silicon Macs, **SoC power** estimates current chip power in watts. This does not measure battery drain or the power of the entire Mac.
+   For Boreal 2.30, save both files in Downloads. Run this command in Terminal and look for `Boreal-2.30.dmg: OK`.
 
-A reading of **0 RPM** means the sensor reports a stopped fan. A dash means the value is unavailable. Fanless Macs hide the fan section. See [sensor coverage](../COMPATIBILITY.md#reading-the-display) for model differences.
+   ```sh
+   cd ~/Downloads && shasum -a 256 -c Boreal-2.30.dmg.sha256
+   ```
+
+2. On macOS 13 or later, open the DMG and double-click **Boreal Installer**. The installer follows macOS. Use the globe to switch languages. Choose **Monitoring** → **Install Boreal** → **Open Boreal**. This installs Boreal in `~/Applications` without administrator access. macOS controls cooling. Quit the installer and eject the image.
+
+Click the menu bar icon. The chart shows CPU and GPU temperatures over the last minute. On supported Apple silicon Macs, **SoC power** estimates current chip power in watts. It excludes the rest of the Mac and does not measure battery drain.
+
+Fan speeds are measured in RPM. **0 RPM** means the fan is stopped. A dash means no reading is available. Fanless Macs hide this section. See [sensor coverage](../COMPATIBILITY.md#reading-the-display).
 
 ## Customize the menu bar
 
-Click the gear or press **⌘,** to open Settings. Under **Menu bar**, choose one of three options.
+Click the gear or press **⌘,** to open **Settings**. Set **Language** to **System** or choose a language. Under **Menu bar**, select a display mode.
 
-- **Icon and readings** shows the icon and live values. You can turn off chip power separately when available.
-- **Icon only** keeps the icon and hides the numbers.
-- **Hide completely** removes the item. Reopen Boreal from Applications to see the window again.
+- **Icon and readings** — Show the icon and live values. You can hide chip power separately when available.
+- **Icon only** — Keep the icon and hide the numbers.
+- **Hide completely** — Remove the item. Reopen Boreal from Applications to see the window.
 
-The fan icon follows the fastest measured fan, even when macOS controls cooling. Open the window for exact RPM. The animation stops if no fan reports a positive speed. It pauses when the icon is hidden, the display sleeps or Reduce Motion is enabled. A warning takes priority if Boreal cannot confirm that macOS has resumed fan control.
+The icon follows the fastest fan even when macOS manages cooling. It stops if no sensor reports a positive speed. Animation pauses when hidden, when the display sleeps or when Reduce Motion is on. A warning takes priority if Boreal cannot confirm that macOS has resumed control.
 
-Close the window to keep monitoring. Closing the last window releases the window process. To quit Boreal, press **⌘Q**.
+Closing the last window releases the window process. Monitoring continues. Press **⌘Q** to quit Boreal.
 
 ## Is my Mac throttling?
 
-Click **Throttling** below the chart. The details show the macOS thermal state, CPU speed and scheduling limits, and the GPU thermal limit when available.
+Click **Throttling** below the chart to see the macOS thermal state, CPU speed and scheduling limits, and the GPU thermal limit when available.
 
 | Status | What it means |
 | --- | --- |
-| **Not detected** | No current indication from the available sources. A short slowdown or a limit on one core can go unreported. |
-| **Active** | macOS reports serious or critical thermal pressure affecting system performance. |
-| **Active (GPU)** | The graphics thermal controller reports a performance cap. |
+| **Not detected** | No current indication. Brief slowdowns or limits on one core may go unreported. |
+| **Sampling…** | Boreal is establishing a baseline for comparison. |
+| **Active** | macOS reports serious or critical thermal pressure affecting performance. |
+| **Active (GPU)** | The GPU thermal controller reports a performance cap. |
 | **CPU slowdown** | The same busy cluster repeatedly runs at lower performance states under heavy load. |
-| **Likely (CPU)** | A drop coincides with elevated system pressure or persists at a high CPU temperature. This is an estimate. |
+| **Likely (CPU)** | The drop coincides with elevated thermal pressure or persists at high CPU temperature. This is an estimate. |
 | **CPU limit confirmed** | macOS reports a CPU speed or scheduling ceiling below 100%. Power management can also cause this. |
 | **No data** | The reading is unavailable. |
 
-On `Mac17,9`, **CPU under load** is experimental. The additional check runs about every four seconds under load and every two seconds when hot. It pauses at low load. The CPU indicator uses green for no detection, yellow for a slowdown, orange for likely throttling and red for a confirmed CPU limit. System pressure and GPU caps take priority in the summary. Open the details to see the CPU reading and any repeated counter signal without a measured drop.
+On `Mac17,9`, **CPU under load** is experimental. It checks about every 4 seconds under load and every 2 seconds when hot. It pauses at low load. Green means no detection, yellow a slowdown, orange likely throttling and red a confirmed limit. System pressure and GPU caps take priority in the summary. In details, **CPU limit signal** alone does not prove a slowdown.
 
-On a verified fan-control profile, Boreal can show two cool readings in a single refresh roughly every two seconds. Both points appear on the chart. Fan control and diagnostics continue on each sensor cycle. Rising load, warnings and control transitions bypass batching. Monitoring-only installations keep the regular cadence.
+On a verified fan-control profile, a cool Mac can show two samples in one chart refresh about every 2 seconds. Both points are kept. Control and diagnostics continue each cycle. Rising load, warnings and control changes refresh immediately. Monitoring-only installations keep their regular cadence.
 
-The indicator uses the existing refresh cycle while the window is visible. Temperature alone never triggers it. See [signal coverage](../COMPATIBILITY.md#throttling-signals).
+The extra CPU check runs only while the window is visible. Temperature alone never triggers the indicator. See [signal coverage](../COMPATIBILITY.md#throttling-signals).
 
 ## Experimental fan control
 
-Fan control is a developer preview for the M5 Pro MacBook Pro identified as `Mac17,9`. It requires a separate installation with administrator privileges. Read the [setup and recovery guide](../CONTROL.md) before testing it. Choose **Monitoring** for normal use or when reporting compatibility.
+Only the M5 Pro MacBook Pro identified as `Mac17,9` supports **Monitoring and fan control** in native arm64 mode. This preview requires separate installation and administrator approval. Read [setup and recovery](../CONTROL.md) first. Choose **Monitoring** for regular use and compatibility reports.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../images/panel-dark.png">
-    <img src="../images/panel.png" width="480" alt="Simulated fan control panel with an 85 °C threshold, early start and automatic return to macOS at 77 °C">
+    <img src="../images/panel.png" width="480" alt="Simulated fan controls with an 85 °C threshold, early start and return to macOS at 77 °C">
   </picture>
 </p>
 
-To adjust **Return to macOS**, click the temperature and type a whole number. Press **Return** or move focus to save. **Esc** cancels the edit. An invalid entry restores the previous value. With the main threshold at 85 °C, you can choose 55–84 °C in 1 °C steps. Changing the main threshold preserves the difference between the two temperatures. The switch enables or disables automatic return.
+Enable **Auto cooling** and set **Main threshold** to 75, 80 or 85 °C. With automatic return enabled, Boreal hands control back after 10 seconds at or below the return temperature. A renewed rise in load can add up to 3 seconds. With return disabled, cooling down alone does not end control. To hand back manually, turn off **Auto cooling** and check that macOS has taken over.
 
-The [fan curve](../images/curve.png) uses the hotter of the CPU and GPU readings. For example, with an 85 °C threshold and a 77 °C return setting, **Early** can start cooling at 78 °C once SoC power has stayed at or above 35 W for three seconds.
+The switch beside **Return to macOS** enables or disables automatic handoff. Click the temperature and enter a whole number. Press **Return** or move focus to save. **Esc** cancels. Invalid input restores the previous value. At 85 °C the range is 55–84 °C in 1 °C steps. Changing the main threshold preserves the gap.
 
-These settings determine when and how fast the fans spin. Boreal leaves the chip’s factory thermal limits unchanged. Actual peak temperatures depend on the workload and available cooling capacity.
+The [fan curve](../images/curve.png) uses the hotter of the CPU and GPU. With a threshold of 85 °C and a return setting of 77 °C, **Early** can start cooling at 78 °C once chip power has stayed at or above 35 W for 3 seconds.
 
-See the [three-minute M5 Pro test](benchmark.md) for temperatures, performance and fan speeds with each controller.
+The curve controls fan response. Factory thermal limits stay unchanged. Peak temperatures depend on workload and cooling capacity. Compare temperatures, performance and RPM in the [three-minute M5 Pro test](benchmark.md).
 
 ## Check for updates
 
-Starting with version 2.30, Boreal checks GitHub for a newer stable release once a day while the app is running. To turn off automatic checks, open Settings and switch off **Check for updates daily**. You can still click **Check for Updates…** in Settings or right-click the menu bar icon and choose the same command. If you are on 2.29 or earlier, [download the latest installer](https://github.com/NeverStock/Boreal/releases/latest) manually once.
+Starting with 2.30, Boreal checks GitHub daily for stable releases while running. Disable **Check for updates daily** in Settings to opt out. Use **Check for Updates…** in Settings or right-click the menu bar icon for a manual check. On 2.29 or earlier, [download the installer](https://github.com/NeverStock/Boreal/releases/latest) manually once.
 
-1. Review the versions, notes and file size. Notes use the language of the GitHub release. Choose **Later** to dismiss the offer or **View on GitHub** to inspect the release.
-2. Choose **Download**. Boreal compares the DMG size and SHA-256 with GitHub’s release metadata. This checks file integrity but cannot authenticate the publisher. Read the [security notes](../SECURITY.md#release-checks) first.
-3. If you trust the build, click **Open Installer**. Boreal checks the image again and asks macOS to open the installer. If macOS blocks it, keep Gatekeeper enabled. Stop if there is a warning about malware or damage.
-4. For fan control, first follow the [protected update instructions](../CONTROL.md#set-up-from-the-disk-image) and confirm that macOS controls the fans. Quit Boreal with **⌘Q** before selecting **Update Boreal** in the installer. Administrator approval is required for protected files. Open the updated app, quit the installer and eject the disk.
+1. Review the versions, file size and notes in the language of the GitHub release. Choose **Later** to defer or **View on GitHub** for details.
+2. Choose **Download**. Boreal checks DMG size and SHA-256 against GitHub metadata. A match confirms file integrity but cannot identify the publisher. Read the [security notes](../SECURITY.md#release-checks).
+3. If you trust the build, click **Open Installer**. Boreal checks the image again and asks macOS to open the installer. Leave Gatekeeper enabled. Stop on malware or damage warnings.
+4. For fan control, follow the [protected upgrade steps](../CONTROL.md#set-up-from-the-disk-image) first and confirm macOS controls the fans. Quit Boreal with **⌘Q** before selecting **Update Boreal**. Protected files require administrator approval. Reopen the app, quit the installer and eject the image.
 
 ## Update or remove Boreal
 
-Keep a trusted copy of the disk image. These instructions apply to **Monitoring** installed in `~/Applications`. For a protected installation with fan control, follow the [system update and recovery steps](../CONTROL.md) instead.
+Keep a trusted DMG. These steps apply to **Monitoring** in `~/Applications`. For a protected installation, use the [system recovery guide](../CONTROL.md).
 
-- **Update.** Quit Boreal with **⌘Q**. [Check the new disk image](../SECURITY.md) and open **Boreal Installer**. Choose **Update Boreal**. The previous app is saved at `~/Applications/.Boreal.previous`. Move that backup out of the folder before another update.
-- **Restore the previous version.** Quit Boreal. In the installer, choose **Actions → Roll back update**. The current app becomes the backup.
-- **Remove.** Turn off launch at login, quit Boreal and choose **Actions → Remove Boreal…** in the installer. Preferences and backups are retained.
+- Quit Boreal, [verify the new DMG](../SECURITY.md), open **Boreal Installer** and choose **Update Boreal**. The previous copy is saved at `~/Applications/.Boreal.previous`. Move it elsewhere before the next update.
+- Quit Boreal and choose **Actions** → **Roll back update** in the installer. Your current app becomes the backup.
+- Disable **Open at login**, quit Boreal and choose **Actions** → **Remove Boreal…**. Preferences and backups are retained.
 
 ## Share a compatibility report
 
-Choose **Issues → New issue → Mac compatibility report**. Reports from fanless Macs and Intel Macs are especially useful. Follow the [reporting guide](../COMPATIBILITY.md#share-a-result) to keep personal information out of the report.
+Choose [Issues → New issue → Mac compatibility report](https://github.com/NeverStock/Boreal/issues/new?template=01-mac-compatibility.yml). Reports from fanless Macs and Intel Macs are especially helpful. Follow the [reporting guide](../COMPATIBILITY.md#share-a-result) and leave out serial numbers, usernames and other private data.
 
 [Back to Boreal](../README.md) | [Release notes](../CHANGELOG.md) | [Security reporting](../SECURITY.md#reporting)

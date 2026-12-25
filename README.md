@@ -43,7 +43,7 @@
 
 **First launch.** The experimental installer and app have no Apple Developer ID signature or Apple notarization. macOS may block both. Keep Gatekeeper enabled and review [Apple’s guidance](https://support.apple.com/en-us/102445). Stop if the source is untrusted, the checksum differs or macOS reports malware or damage.
 
-Choose from 16 languages in the app and installer. The [user guide](docs/guide.md) covers menu bar settings, throttling indicators, updates and removal.
+The app, installer and [user guide](docs/guide.md) are available in 16 languages. The guide covers menu bar settings, throttling indicators, updates and removal.
 
 ## Build from source
 
